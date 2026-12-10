@@ -1,0 +1,342 @@
+{
+  "low-fade-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Agustin Fernandez",
+    "fonte": "https://unsplash.com/photos/6AhYcZMcKZI"
+  },
+  "low-fade-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Stephan Louis",
+    "fonte": "https://unsplash.com/photos/L3s5QySz5UM"
+  },
+  "mid-fade-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "kamal alkhatib",
+    "fonte": "https://unsplash.com/photos/_V0aTZQrOq4"
+  },
+  "mid-fade-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Damian Barczak",
+    "fonte": "https://unsplash.com/photos/5st86wYikQQ"
+  },
+  "high-fade-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Matheus Farias",
+    "fonte": "https://unsplash.com/photos/c4EN69_XGKg"
+  },
+  "high-fade-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "José Pinto",
+    "fonte": "https://unsplash.com/photos/yG0Z9OwXWks"
+  },
+  "taper-fade-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Ahmad Ebadi",
+    "fonte": "https://unsplash.com/photos/zAsMbiVW5-M"
+  },
+  "taper-fade-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Ahmad Ebadi",
+    "fonte": "https://unsplash.com/photos/S3GxGKyGPWM"
+  },
+  "corte-americano-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Mitchell Orr",
+    "fonte": "https://unsplash.com/photos/xO8OpsasyZA"
+  },
+  "corte-americano-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Lizzy Jenkins",
+    "fonte": "https://unsplash.com/photos/BRJDoOstnlY"
+  },
+  "social-classico-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Musharraf Khan",
+    "fonte": "https://unsplash.com/photos/g1JBv9Cf-P8"
+  },
+  "social-classico-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "abolfazl babaei",
+    "fonte": "https://unsplash.com/photos/3a51XbqfJwE"
+  },
+  "buzz-cut-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1499,
+    "autor": "GN Group",
+    "fonte": "https://unsplash.com/photos/1FvgDPKNOUw"
+  },
+  "buzz-cut-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Karsten Winegeart",
+    "fonte": "https://unsplash.com/photos/i8Q4jVCzyFQ"
+  },
+  "mullet-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Good Faces",
+    "fonte": "https://unsplash.com/photos/SmGJsVTtbsg"
+  },
+  "mullet-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Marlon Schmeiski",
+    "fonte": "https://unsplash.com/photos/WAP7pptXasg"
+  },
+  "corte-disfarcado-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Mr Shave",
+    "fonte": "https://unsplash.com/photos/4k60yfGy7fU"
+  },
+  "corte-disfarcado-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Stephan Louis",
+    "fonte": "https://unsplash.com/photos/GKRUwlzMDxM"
+  },
+  "freestyle-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "David Herron",
+    "fonte": "https://unsplash.com/photos/wm9X6CxbuWE"
+  },
+  "freestyle-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Amritpal Singh",
+    "fonte": "https://unsplash.com/photos/wE-GAKR9WaY"
+  },
+  "hero": {
+    "larguras": [
+      960,
+      1600,
+      2200
+    ],
+    "w": 2200,
+    "h": 1467,
+    "autor": "Eye Speak",
+    "fonte": "https://unsplash.com/photos/7GH0B02mBtU"
+  },
+  "hero-retrato": {
+    "larguras": [
+      480,
+      900
+    ],
+    "w": 900,
+    "h": 1125,
+    "autor": "Eye Speak",
+    "fonte": "https://unsplash.com/photos/7GH0B02mBtU"
+  },
+  "casa": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "José Pinto",
+    "fonte": "https://unsplash.com/photos/ceixL_uRnbM"
+  },
+  "maquina": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Salah Regouane",
+    "fonte": "https://unsplash.com/photos/MRCdF3qUbp0"
+  },
+  "salao": {
+    "larguras": [
+      960,
+      1600,
+      2200
+    ],
+    "w": 2200,
+    "h": 1468,
+    "autor": "Andre Hunter",
+    "fonte": "https://unsplash.com/photos/o48W6ydWSUA"
+  },
+  "navalha": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Agustin Fernandez",
+    "fonte": "https://unsplash.com/photos/1Pmp9uxK8X8"
+  },
+  "platinado": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Muhammad Numan",
+    "fonte": "https://unsplash.com/photos/JJdctDbweSQ"
+  },
+  "french-crop-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Thomas Marquize",
+    "fonte": "https://unsplash.com/photos/cdQXTju-23Q"
+  },
+  "french-crop-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Thomas Marquize",
+    "fonte": "https://unsplash.com/photos/3pbvLEi653I"
+  },
+  "textured-crop-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Derick McKinney",
+    "fonte": "https://unsplash.com/photos/lMMdMdsFP-c"
+  },
+  "textured-crop-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Megan Bagshaw",
+    "fonte": "https://unsplash.com/photos/YmaaUNbHHtw"
+  }
+}
