@@ -338,5 +338,93 @@
     "h": 1500,
     "autor": "Megan Bagshaw",
     "fonte": "https://unsplash.com/photos/YmaaUNbHHtw"
+  },
+  "side-part-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Moein Glmzdh",
+    "fonte": "https://unsplash.com/photos/t7KH7EN4BAs"
+  },
+  "side-part-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "John. T",
+    "fonte": "https://unsplash.com/photos/CEdNPh0Fxg8"
+  },
+  "undercut-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "HLS 44",
+    "fonte": "https://unsplash.com/photos/6J2yldIs2kw"
+  },
+  "undercut-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Joackim Weiler",
+    "fonte": "https://unsplash.com/photos/lxX0dJQHV3w"
+  },
+  "crew-cut-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Logan Weaver",
+    "fonte": "https://unsplash.com/photos/l5Eo70XizUA"
+  },
+  "crew-cut-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "behrouz sasani",
+    "fonte": "https://unsplash.com/photos/bTfK2irWmr8"
+  },
+  "caesar-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Megan Bagshaw",
+    "fonte": "https://unsplash.com/photos/lY2JMypTsbw"
+  },
+  "caesar-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Leonid Shaydulin",
+    "fonte": "https://unsplash.com/photos/0y3XQOqPX1I"
   }
 }

@@ -78,6 +78,7 @@ servida por `@fontsource-variable/archivo`.
 | `animate-surgir` | 700ms | Entrada do bloco principal da primeira tela |
 | `animate-pulsar` | 1,4s | Esqueleto de carregamento |
 | `animate-girar` | 600ms | Indicador de envio em botões |
+| `animate-varrer` | 1,6s, vai e volta | Faixa de leitura sobre a foto enquanto algo é processado (`barberAi/ScanLine.tsx`) |
 
 Bibliotecas, cada uma com um papel:
 - **CSS:** hover, foco, pressionar (`active:scale-[0.97]`), carregamento.
@@ -105,7 +106,7 @@ Tamanhos: `sm` (44px), `md` (48px), `lg` (56px). `busy` mostra o indicador e blo
 Estados: hover muda cor, `active` encolhe a 97%, `disabled` fica a 55% sem ponteiro.
 
 ### Campos (`ui/Field.tsx`)
-`TextField`, `TextAreaField`, `SelectField` e `ChoiceGroup` (rádios nativos em linha). Rótulo sempre visível acima, dica ou
+`TextField`, `TextAreaField`, `SelectField`, `ChoiceGroup` (rádios nativos em linha) e `CheckboxField` (aceites, nunca pré-marcados). Rótulo sempre visível acima, dica ou
 erro abaixo, ligados por `aria-describedby`. Altura de 52px. Contorno `borda`; em erro, `erro`.
 
 ### Feedback (`ui/Feedback.tsx`, `ui/Toast.tsx`)
@@ -120,6 +121,9 @@ WebP em 480, 800 e 1200px com `srcset`, largura e altura declaradas (sem salto d
 e `fetchPriority` alto só na primeira tela. Fotos vêm de `scripts/fotos.json` e do pipeline
 `scripts/otimizar-fotos.py`, que também grava os créditos. Proporção padrão 4:5.
 
+### Imagem na memória (`ui/BlobImage.tsx`)
+Para fotos do cliente, que não têm endereço no site. Cria e libera o endereço temporário.
+
 ### Pente (`ui/Comb.tsx`)
 Elemento gráfico da marca: dentes dourados cujo comprimento representa o perfil de cada corte, da nuca ao topo.
 Aparece nos cartões e nas páginas de corte, no explorador de degradês da home e no comparador.
@@ -128,6 +132,9 @@ Aparece nos cartões e nas páginas de corte, no explorador de degradês da home
 | Componente | Onde | Resumo |
 | --- | --- | --- |
 | `CutCard` | Catálogo e home | Foto 4:5, nome e frase. Cartão inteiro é um único link |
+| Medidas do rosto (`barberAi/FaceOverlay.tsx`) | Home e `/barber-ai` | Contorno em `ouro`, linhas tracejadas em `ouro-claro`. Desenha só pontos realmente medidos |
+| Barra de 0 a 100 (`barberAi/Meter.tsx`) | `/barber-ai` | 8px, `ouro` sobre `linha`, sempre com o número escrito ao lado |
+| Antes e depois (`barberAi/BeforeAfter.tsx`) | `/barber-ai` | Controle deslizante nativo por baixo, funciona com as setas do teclado |
 | Equipe (`home/Team.tsx`) | Home | Colunas separadas por fio de 1px, retrato 4:5 ou, sem foto, numeral dourado, hover que clareia o fundo |
 | Galeria (`home/Gallery.tsx`) | Home | Grade de 12 colunas com um destaque de duas linhas e zoom suave no hover |
 | Localização (`home/Location.tsx`) | Home | Endereço, ações, horários. O botão de WhatsApp só existe com número cadastrado |

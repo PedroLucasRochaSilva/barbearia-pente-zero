@@ -80,6 +80,29 @@ export function SelectField({ label, hint, error, className, children, ...props 
   )
 }
 
+/** Caixa de aceite, com a área de toque no texto inteiro. */
+export function CheckboxField({ label, hint, ...props }: Omit<FieldShell, 'error' | 'label'> & { label: ReactNode } & Omit<ComponentProps<'input'>, 'type'>) {
+  const id = useId()
+  return (
+    <div>
+      <label className="flex min-h-11 items-start gap-3">
+        <input
+          {...props}
+          type="checkbox"
+          aria-describedby={hint ? `${id}-msg` : undefined}
+          className="mt-0.5 size-6 shrink-0 cursor-pointer accent-ouro"
+        />
+        <span>{label}</span>
+      </label>
+      {hint && (
+        <p id={`${id}-msg`} className="mt-2 pl-9 text-[0.9375rem] text-cinza">
+          {hint}
+        </p>
+      )}
+    </div>
+  )
+}
+
 interface ChoiceGroupProps<T extends string> {
   legend: string
   name: string

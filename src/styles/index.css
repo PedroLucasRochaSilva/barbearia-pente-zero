@@ -36,6 +36,7 @@
   --animate-surgir: surgir 700ms var(--ease-corte) both;
   --animate-pulsar: pulsar 1.4s ease-in-out infinite;
   --animate-girar: girar 600ms linear infinite;
+  --animate-varrer: varrer 1.6s var(--ease-entre) infinite alternate;
 
   @keyframes surgir {
     from {
@@ -51,6 +52,11 @@
   @keyframes girar {
     to {
       transform: rotate(360deg);
+    }
+  }
+  @keyframes varrer {
+    from {
+      transform: translateY(-100%);
     }
   }
 }

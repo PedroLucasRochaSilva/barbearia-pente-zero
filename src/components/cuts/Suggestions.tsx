@@ -1,26 +1,11 @@
 import { useState } from 'react'
+import { Link } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { Empty } from '@/components/ui/Feedback'
 import { ChoiceGroup } from '@/components/ui/Field'
 import { Photo } from '@/components/ui/Photo'
-import type { Look, TopLength, Upkeep } from '@/data/cuts'
 import { suggestCuts, type Preferences } from '@/domain/suggestions'
-
-const upkeep: { value: Upkeep; label: string }[] = [
-  { value: 'baixa', label: 'Uma vez por mês' },
-  { value: 'média', label: 'A cada 2 ou 3 semanas' },
-  { value: 'alta', label: 'Toda semana ou quase' },
-]
-const top: { value: TopLength; label: string }[] = [
-  { value: 'curto', label: 'Curto' },
-  { value: 'médio', label: 'Médio' },
-  { value: 'longo', label: 'Longo' },
-]
-const look: { value: Look; label: string }[] = [
-  { value: 'clássico', label: 'Clássico' },
-  { value: 'atual', label: 'Atual' },
-  { value: 'marcante', label: 'Marcante' },
-]
+import { lookOptions, topOptions, upkeepOptions } from './preferenceOptions'
 
 const none: Preferences = { upkeep: null, top: null, look: null }
 
@@ -37,13 +22,17 @@ export function Suggestions({ onCompare }: { onCompare: (slug: string) => void }
             Não sabe por onde começar?
           </h2>
           <p className="mt-5 mb-10 max-w-[50ch] text-lg text-cinza">
-            Responda o que já sabe. A lista mostra os cortes que mais combinam com as respostas. É um filtro do catálogo:
-            não analisa foto nem formato de rosto.
+            Responda o que já sabe. A lista mostra os cortes que mais combinam com as respostas. Aqui é só um filtro do
+            catálogo: para considerar o formato do seu rosto, use o{' '}
+            <Link to="/barber-ai" className="text-branco underline decoration-borda underline-offset-4 transition-colors hover:decoration-ouro">
+              Barber AI
+            </Link>
+            .
           </p>
           <div className="space-y-8">
-            <ChoiceGroup legend="Com que frequência você corta?" name="frequencia" value={preferences.upkeep} options={upkeep} onChange={(v) => setPreferences((p) => ({ ...p, upkeep: v }))} />
-            <ChoiceGroup legend="Comprimento do topo" name="topo" value={preferences.top} options={top} onChange={(v) => setPreferences((p) => ({ ...p, top: v }))} />
-            <ChoiceGroup legend="Estilo" name="visual" value={preferences.look} options={look} onChange={(v) => setPreferences((p) => ({ ...p, look: v }))} />
+            <ChoiceGroup legend="Com que frequência você corta?" name="frequencia" value={preferences.upkeep} options={upkeepOptions} onChange={(v) => setPreferences((p) => ({ ...p, upkeep: v }))} />
+            <ChoiceGroup legend="Comprimento do topo" name="topo" value={preferences.top} options={topOptions} onChange={(v) => setPreferences((p) => ({ ...p, top: v }))} />
+            <ChoiceGroup legend="Estilo" name="visual" value={preferences.look} options={lookOptions} onChange={(v) => setPreferences((p) => ({ ...p, look: v }))} />
           </div>
           {answered > 0 && (
             <Button variant="ghost" className="mt-6 -ml-5" onClick={() => setPreferences(none)}>

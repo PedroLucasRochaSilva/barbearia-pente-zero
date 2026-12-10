@@ -1,4 +1,5 @@
 import { About } from '@/components/home/About'
+import { BarberAiCall } from '@/components/home/BarberAiCall'
 import { BookingCall } from '@/components/home/BookingCall'
 import { FadeExplorer } from '@/components/home/FadeExplorer'
 import { Gallery } from '@/components/home/Gallery'
@@ -17,6 +18,7 @@ export function Component() {
       <Hero />
       <About />
       <PopularCuts />
+      <BarberAiCall />
       <FadeExplorer />
       <Team />
       <Gallery />

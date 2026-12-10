@@ -13,11 +13,15 @@ const suffix = `${name} ${business.category}`
 export const pageSeo: Record<string, PageSeo> = {
   '/': {
     title: `${suffix} em ${address.district}, ${address.city}: cortes, barba e horário online`,
-    description: `${business.slogan} Veja 12 cortes com foto, compare estilos e agende seu horário online na ${name}.`,
+    description: `${business.slogan} Veja ${cuts.length} cortes com foto, compare estilos e agende seu horário online na ${name}.`,
   },
   '/cortes': {
     title: `Catálogo de cortes masculinos | ${suffix}`,
-    description: 'Low, mid, high e taper fade, americano, social, buzz cut, mullet, french crop, textured crop, disfarçado e freestyle, com fotos e como pedir.',
+    description: 'Low, mid, high e taper fade, americano, social, buzz cut, mullet, side part, undercut, french crop, crew cut, caesar e mais, com fotos e como pedir.',
+  },
+  '/barber-ai': {
+    title: `Barber AI: descubra o corte ideal para o seu rosto | ${suffix}`,
+    description: 'Tire uma selfie ou envie uma foto: o Barber AI mede as proporções do rosto e indica cinco cortes, com o motivo de cada um.',
   },
   '/simulador': {
     title: `Simulador: compare cortes lado a lado | ${suffix}`,
