@@ -17,7 +17,11 @@ export const pageSeo: Record<string, PageSeo> = {
   },
   '/cortes': {
     title: `Catálogo de cortes masculinos | ${suffix}`,
-    description: 'Low, mid, high e taper fade, americano, social, buzz cut, mullet, side part, undercut, french crop, crew cut, caesar e mais, com fotos e como pedir.',
+    description: 'Degradês, waves, twist, black power, flat top, topete, cacheado, americano, social, buzz cut, mullet e mais, com fotos e como pedir.',
+  },
+  '/trancas': {
+    title: `Tranças: nagô, box braids, twist e fulani | ${suffix}`,
+    description: 'Tipos de trança com fotos, quanto tempo duram e como cuidar: nagô, box braids, twist, fulani, knotless, boho e mais.',
   },
   '/barber-ai': {
     title: `Barber AI: descubra o corte ideal para o seu rosto | ${suffix}`,
@@ -29,7 +33,7 @@ export const pageSeo: Record<string, PageSeo> = {
   },
   '/servicos': {
     title: `Serviços e preços | ${suffix}`,
-    description: 'Preço e duração de corte masculino, corte infantil, barba, pigmentação, sobrancelha e platinado.',
+    description: 'Preço e duração de corte masculino, corte infantil, barba, pigmentação, sobrancelha, platinado e tranças.',
   },
   '/agendar': {
     title: `Agendar horário | ${suffix}`,

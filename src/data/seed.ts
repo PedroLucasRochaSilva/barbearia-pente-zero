@@ -62,6 +62,14 @@ export const seedServices: Service[] = [
     durationMin: 150,
     active: true,
   },
+  {
+    id: 'trancas',
+    name: 'Tranças',
+    description: 'Nagô, box braids, twist e outras. Preço a partir de: o valor final depende do tamanho e da espessura.',
+    priceCents: 12000,
+    durationMin: 120,
+    active: true,
+  },
 ]
 
 export const seedBarbers: Barber[] = [

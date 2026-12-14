@@ -16,6 +16,7 @@ export const router = createBrowserRouter([
           { index: true, lazy: () => import('@/pages/HomePage') },
           { path: 'cortes', lazy: () => import('@/pages/CutsPage') },
           { path: 'cortes/:slug', lazy: () => import('@/pages/CutPage') },
+          { path: 'trancas', lazy: () => import('@/pages/BraidsPage') },
           { path: 'barber-ai', lazy: () => import('@/pages/BarberAiPage') },
           { path: 'simulador', lazy: () => import('@/pages/SimulatorPage') },
           { path: 'servicos', lazy: () => import('@/pages/ServicesPage') },

@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { CompareInvite } from '@/components/cuts/CompareInvite'
 import { CutCard } from '@/components/cuts/CutCard'
 import { PageHeader } from '@/components/layout/PageHeader'
@@ -25,7 +25,11 @@ export function Component() {
       <PageHeader title="Catálogo de cortes">
         <p>
           O pente embaixo de cada foto mostra o comprimento do cabelo, da nuca ao topo. Abra um corte para ver como pedir
-          ao barbeiro.
+          ao barbeiro. Procura trança?{' '}
+          <Link to="/trancas" className="text-branco underline decoration-borda underline-offset-4 hover:decoration-ouro">
+            Veja os tipos de trança
+          </Link>
+          .
         </p>
       </PageHeader>
       <div className="faixa pb-24 md:pb-36">

@@ -1,8 +1,10 @@
 import { Menu } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { Link, NavLink } from 'react-router'
+import { BackButton } from '@/components/app/BackButton'
 import { ButtonLink } from '@/components/ui/Button'
 import { business } from '@/config/business'
+import { useInstalledApp } from '@/lib/appMode'
 import { cx } from '@/lib/cx'
 import { Logo } from './Logo'
 import { MobileMenu } from './MobileMenu'
@@ -11,13 +13,17 @@ import { navigation } from './nav'
 export function Header() {
   const [open, setOpen] = useState(false)
   const close = useCallback(() => setOpen(false), [])
+  const installed = useInstalledApp()
 
   return (
-    <header className="sticky top-0 z-30 border-b border-linha/70 bg-preto">
+    <header className="sticky top-0 z-30 border-b border-linha/70 bg-preto pt-[env(safe-area-inset-top)]">
       <div className="faixa flex h-18 items-center justify-between gap-2 sm:gap-4">
-        <Link to="/" aria-label={`${business.name}, página inicial`} className="py-2">
-          <Logo />
-        </Link>
+        <div className="flex min-w-0 items-center gap-1">
+          {installed && <BackButton />}
+          <Link to="/" aria-label={`${business.name}, página inicial`} className="py-2">
+            <Logo />
+          </Link>
+        </div>
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
           {navigation.map((item) => (
@@ -38,11 +44,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <ButtonLink to="/agendar" size="sm" className="max-sm:px-3">
-            <span>
-              Agendar<span className="max-sm:sr-only"> horário</span>
-            </span>
-          </ButtonLink>
+          {/* No app instalado, "Agendar" já é uma aba. */}
+          {!installed && (
+            <ButtonLink to="/agendar" size="sm" className="max-sm:px-3">
+              <span>
+                Agendar<span className="max-sm:sr-only"> horário</span>
+              </span>
+            </ButtonLink>
+          )}
           <button
             type="button"
             aria-label="Abrir menu"

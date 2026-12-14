@@ -11,7 +11,7 @@ export function Hero() {
   const layer = useRef<HTMLPictureElement>(null)
   useParallax(section, layer, { percent: 8 })
   return (
-    <section ref={section} className="relative isolate flex min-h-[calc(100svh-4.5rem)] flex-col justify-end overflow-hidden">
+    <section ref={section} className="relative isolate flex min-h-[calc(100svh-4.5rem-var(--moldura-app,0px))] flex-col justify-end overflow-hidden">
       {/* 10% de sobra em cima e embaixo: o parallax move a foto sem mostrar a borda. */}
       <picture ref={layer} className="absolute inset-x-0 -top-[10%] -bottom-[10%] -z-20 md:left-[18%]">
         <source media="(max-width: 47.99rem)" srcSet={srcSetOf('hero-retrato')} sizes="100vw" />

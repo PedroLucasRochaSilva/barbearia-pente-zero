@@ -123,7 +123,6 @@ function scoreCut(cut: Cut, guide: StyleGuide, reading: FaceReading, preferences
   const gap = ZONES.reduce((sum, z) => sum + goal.matters[z] * Math.abs(goal.volume[z] - guide.volume[z]), 0) / weights
   const parts = [{ value: Math.max(0, 1 - gap * 1.5), weight: 0.6 }]
 
-  if (preferences.hair) parts.push({ value: guide.hair.includes(preferences.hair) ? 1 : 0.35, weight: 0.15 })
   const wishes = [
     preferences.upkeep && Number(preferences.upkeep === upkeepOf(cut)),
     preferences.top && Number(preferences.top === cut.top),
@@ -155,11 +154,15 @@ function reasonFor(cut: Cut, guide: StyleGuide, reading: FaceReading, preference
     preferences.upkeep === upkeepOf(cut) && `manutenção ${upkeepOf(cut)}`,
   ].filter((v) => v !== false)
   if (met.length > 0) sentences.push(`Atende às suas respostas: ${met.join(', ')}.`)
-  if (preferences.hair && !guide.hair.includes(preferences.hair)) {
-    sentences.push(`Em cabelo ${preferences.hair}, pede mais trabalho para assentar.`)
-  }
   return sentences.join(' ')
 }
+
+/**
+ * O corte serve para o cabelo do cliente. Sem a resposta, ficam de fora só os cortes que exigem cacho fechado ou crespo,
+ * porque a foto não mostra a textura e um waves para cabelo liso seria um conselho errado.
+ */
+export const suitsHair = (guide: StyleGuide, hair: ClientPreferences['hair']) =>
+  hair ? guide.hair.includes(hair) : guide.hair.includes('liso') || guide.hair.includes('ondulado')
 
 /** O topo aparente é baixo demais para o corte sair agora. É um aviso: volume na foto não é comprimento exato. */
 const needsGrowth = (cut: Cut, reading: FaceReading) =>
@@ -169,7 +172,7 @@ export function rankCuts(reading: FaceReading, preferences: ClientPreferences): 
   return cuts
     .flatMap((cut) => {
       const guide = STYLE_GUIDES[cut.slug]
-      if (!guide) return []
+      if (!guide || !suitsHair(guide, preferences.hair)) return []
       const grow = needsGrowth(cut, reading)
       // Corte que chama atenção não deve liderar a lista de quem não disse que quer um.
       const bold = cut.look === 'marcante' && preferences.look === null
@@ -240,7 +243,10 @@ export function analyzeLocally(reading: FaceReading, preferences: ClientPreferen
       ...describeFace(reading),
       ...describeHair(reading),
       // A medição no aparelho separa cabelo de fundo, mas não reconhece textura.
-      { label: 'Tipo de cabelo', text: preferences.hair ? `${capitalize(preferences.hair)}, informado por você` : 'Não informado' },
+      { label: 'Tipo de cabelo', text: preferences.hair
+          ? `${capitalize(preferences.hair)}, informado por você`
+          : 'Não informado. Responda para ver também cortes de cabelo crespo, como waves e twist.',
+      },
     ],
     ranking: rankCuts(reading, preferences),
   }

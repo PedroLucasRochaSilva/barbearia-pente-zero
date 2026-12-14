@@ -40,7 +40,7 @@ export function useBarberAi() {
       show({ name: 'analisando', step: 'foto', portrait: null })
       // A detecção ocupa a tela por um instante: deixa o texto acima aparecer antes.
       await pause(60)
-      const check = await checkPhoto(shot.file, shot.source)
+      const check = await checkPhoto(shot.file, shot.source, shot.extras)
       if (!check.ok) return show({ name: 'foto', problem: { issues: check.issues } })
       if (signal.aborted) return
 

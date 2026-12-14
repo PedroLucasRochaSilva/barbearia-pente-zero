@@ -1,3 +1,4 @@
+import { isNativeApp } from '@/lib/appMode'
 import type {
   AnalysisRequest,
   AnalysisResponse,
@@ -33,6 +34,8 @@ const isJson = (response: Response) => response.headers.get('content-type')?.inc
 
 /** Hospedagem sem a função devolve o HTML do site neste endereço: conta como não configurado. */
 export async function getServerStatus(): Promise<ServerStatus> {
+  // O APK não tem servidor: a IA paga fica desligada, sem sequer perguntar.
+  if (isNativeApp()) return OFF
   try {
     const response = await fetch(`${API}/status`)
     return response.ok && isJson(response) ? ((await response.json()) as ServerStatus) : OFF

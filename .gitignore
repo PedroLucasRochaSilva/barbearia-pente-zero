@@ -27,3 +27,16 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# APK, chaves de assinatura e arquivos locais do Android
+*.apk
+*.aab
+*.keystore
+*.jks
+android/local.properties
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.*.json
+android/capacitor-cordova-android-plugins/

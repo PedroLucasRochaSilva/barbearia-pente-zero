@@ -23,16 +23,25 @@ function failureOf(error: unknown): Failure {
 const GUIDE = 'M200 105C118 105 90 170 90 245C90 335 140 410 200 410C260 410 310 335 310 245C310 170 282 105 200 105Z'
 
 interface CameraCaptureProps {
-  onCapture: (photo: Blob) => void
+  /** `extras`: quadros tirados logo depois do principal, para medir o rosto mais de uma vez. */
+  onCapture: (photo: Blob, extras: Blob[]) => void
   onPick: (file: File) => void
   onCancel: () => void
 }
+
+/** Quadros por foto e o intervalo entre eles: menos de um segundo parado. */
+const FRAMES = 5
+const FRAME_GAP_MS = 150
+
+/** Imagem vazia: sem ela, o Android desenha um botão de tocar cinza até a câmera abrir. */
+const EMPTY_POSTER = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
 
 export function CameraCapture({ onCapture, onPick, onCancel }: CameraCaptureProps) {
   const video = useRef<HTMLVideoElement>(null)
   const [ready, setReady] = useState(false)
   const [failure, setFailure] = useState<Failure | null>(null)
   const [attempt, setAttempt] = useState(0)
+  const [shooting, setShooting] = useState(false)
 
   useEffect(() => {
     let stream: MediaStream | undefined
@@ -59,21 +68,38 @@ export function CameraCapture({ onCapture, onPick, onCancel }: CameraCaptureProp
     }
   }, [attempt])
 
-  const capture = () => {
-    const source = video.current
-    if (!source?.videoWidth) return
-    const canvas = document.createElement('canvas')
-    canvas.width = source.videoWidth
-    canvas.height = source.videoHeight
-    // Sem espelhar: o resultado mostra o lado certo do risco e do degradê.
-    canvas.getContext('2d')?.drawImage(source, 0, 0)
-    canvas.toBlob((blob) => blob && onCapture(blob), 'image/jpeg', 0.94)
+  const grab = () =>
+    new Promise<Blob | null>((resolve) => {
+      const source = video.current
+      if (!source?.videoWidth) return resolve(null)
+      const canvas = document.createElement('canvas')
+      canvas.width = source.videoWidth
+      canvas.height = source.videoHeight
+      // Sem espelhar: o resultado mostra o lado certo do risco e do degradê.
+      canvas.getContext('2d')?.drawImage(source, 0, 0)
+      canvas.toBlob(resolve, 'image/jpeg', 0.94)
+    })
+
+  const capture = async () => {
+    setShooting(true)
+    const frames: Blob[] = []
+    for (let i = 0; i < FRAMES; i++) {
+      if (i > 0) await new Promise((resolve) => setTimeout(resolve, FRAME_GAP_MS))
+      const frame = await grab()
+      if (frame) frames.push(frame)
+    }
+    setShooting(false)
+    const [first, ...extras] = frames
+    if (first) onCapture(first, extras)
   }
 
   return (
     <div className="faixa flex flex-col items-center pt-10 pb-20 md:pt-14">
       <h1 className="titulo-2 text-center">Encaixe o rosto no contorno</h1>
-      <p className="mt-3 mb-8 max-w-[46ch] text-center text-cinza">Olhe para a câmera, com a luz de frente e a cabeça reta.</p>
+      <p className="mt-3 mb-8 max-w-[46ch] text-center text-cinza">
+        Olhe para a câmera, com a luz de frente e a cabeça reta. A câmera tira cinco fotos seguidas para medir com mais
+        precisão: fique parado até terminar.
+      </p>
       {failure ? (
         <div className="w-full max-w-lg">
           <Notice tone="error">{FAILURE_TEXT[failure]}</Notice>
@@ -103,6 +129,7 @@ export function CameraCapture({ onCapture, onPick, onCancel }: CameraCaptureProp
               autoPlay
               muted
               playsInline
+              poster={EMPTY_POSTER}
               aria-label="Imagem da câmera, espelhada"
               onLoadedData={() => setReady(true)}
               className="size-full -scale-x-100 object-cover"
@@ -113,8 +140,8 @@ export function CameraCapture({ onCapture, onPick, onCancel }: CameraCaptureProp
             </svg>
           </div>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button size="lg" busy={!ready} onClick={capture}>
-              {ready ? 'Tirar foto' : 'Abrindo a câmera'}
+            <Button size="lg" busy={!ready || shooting} onClick={() => void capture()}>
+              {!ready ? 'Abrindo a câmera' : shooting ? 'Fique parado…' : 'Tirar foto'}
             </Button>
             <Button size="lg" variant="ghost" onClick={onCancel}>
               Cancelar

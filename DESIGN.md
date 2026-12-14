@@ -116,6 +116,21 @@ de novo), `Empty` (lista vazia). Toasts confirmam gravações do painel.
 ### Diálogo (`ui/Dialog.tsx`)
 Formulários do painel (cadastrar barbeiro, serviço).
 
+### App instalado (`components/app`)
+Só aparece quando o site roda como app (`useInstalledApp` em `lib/appMode.ts`); no navegador nada muda.
+
+| Componente | Papel |
+| --- | --- |
+| `BottomNav` | Cinco abas, 56px de altura mais a área segura. Ativa em `ouro`, demais em `cinza` |
+| `BackButton` | Voltar, no topo, fora das cinco abas |
+| `AppPrompts` | Versão nova ou convite para instalar, em faixa `carvao` no pé da tela. Nunca os dois juntos |
+| `OfflineBanner`, `OfflineScreen` | Faixa fina ao perder a conexão; tela no lugar do que exige internet |
+
+- Com a barra de abas, o botão "Agendar" do topo sai: é a quinta aba.
+- Tudo que encosta na borda da tela soma `env(safe-area-inset-*)`. `--moldura-app` é a altura que o app tira da primeira tela.
+- Campos têm letra de 16px ou mais, senão o iPhone aproxima a tela ao tocar. O zoom da pessoa nunca é bloqueado.
+- Ícones: pente `ouro` sobre `preto`, opacos. O adaptável do Android traz o pente reduzido para caber no recorte redondo.
+
 ### Foto (`ui/Photo.tsx`)
 WebP em 480, 800 e 1200px com `srcset`, largura e altura declaradas (sem salto de layout), `loading="lazy"`
 e `fetchPriority` alto só na primeira tela. Fotos vêm de `scripts/fotos.json` e do pipeline

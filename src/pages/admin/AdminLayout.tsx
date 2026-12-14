@@ -48,7 +48,7 @@ export function Component() {
 
   return (
     <div className="min-h-svh lg:grid lg:grid-cols-[16rem_1fr]">
-      <header className="border-linha bg-carvao lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:border-r lg:p-5">
+      <header className="border-linha bg-carvao max-lg:pt-[env(safe-area-inset-top)] lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col lg:border-r lg:p-5">
         <div className="flex h-16 items-center justify-between px-5 lg:px-0">
           <Link to="/" aria-label="Ver o site" className="py-2">
             <Logo />

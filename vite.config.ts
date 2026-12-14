@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv } from 'vite'
 import { connectPolicy } from './scripts/connect-policy.ts'
+import { serviceWorker } from './scripts/service-worker.ts'
 import { staticHead } from './scripts/static-head.ts'
 import { barberAiServer } from './server/vite.ts'
 
@@ -14,6 +15,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       connectPolicy(site.VITE_SUPABASE_URL),
       staticHead(site.VITE_SITE_URL),
+      serviceWorker(),
       barberAiServer(loadEnv(mode, process.cwd(), 'BARBER_AI_')),
     ],
     resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },

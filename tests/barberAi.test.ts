@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { cuts, findCut } from '@/data/cuts'
-import { cameraDistance, classifyShape, levelFace, measureFace, MESH, poseFrom, REFERENCE, type Point, type Point3 } from '@/domain/barberAi/geometry'
+import { cameraDistance, classifyShape, levelFace, measureFace, medianMetrics, MESH, poseFrom, REFERENCE, type Point, type Point3 } from '@/domain/barberAi/geometry'
 import { readHair } from '@/domain/barberAi/hair'
 import { findIssues, lightOf, sharpnessOf, type QualityInput } from '@/domain/barberAi/quality'
 import { analyzeLocally, rankCuts } from '@/domain/barberAi/recommend'
 import { STYLE_GUIDES } from '@/domain/barberAi/styles'
-import { FACE_SHAPES, NO_PREFERENCES, type FaceMetrics, type FaceReading, type FaceShape, type HairReading } from '@/domain/barberAi/types'
+import { FACE_SHAPES, HAIR_TYPES, NO_PREFERENCES, type FaceMetrics, type FaceReading, type FaceShape, type HairReading } from '@/domain/barberAi/types'
 
 /** Rosto em pé de 200 px de largura, com as proporções pedidas. Pontos fora da medição ficam no centro. */
 function faceOf({ length = 1.15, forehead = 0.85, jaw = 0.85, chin = 0.45 } = {}): Point[] {
@@ -161,8 +161,8 @@ describe('qualidade da foto', () => {
 })
 
 describe('recomendação', () => {
-  it('cobre os 14 cortes pedidos, todos com página no catálogo', () => {
-    expect(Object.keys(STYLE_GUIDES)).toHaveLength(14)
+  it('cobre os 21 cortes pedidos, todos com página no catálogo', () => {
+    expect(Object.keys(STYLE_GUIDES)).toHaveLength(21)
     for (const slug of Object.keys(STYLE_GUIDES)) expect(findCut(slug), slug).toBeDefined()
     expect(new Set(cuts.map((c) => c.slug)).size).toBe(cuts.length)
   })
@@ -185,6 +185,25 @@ describe('recomendação', () => {
     expect(slugs('retangular')).toContain('caesar-cut')
     expect(slugs('retangular')).not.toContain('undercut')
     expect(slugs('quadrado')).toContain('crew-cut')
+  })
+
+  it.each(HAIR_TYPES)('só indica cortes que servem para cabelo %s', (hair) => {
+    for (const shape of FACE_SHAPES) {
+      for (const r of rankCuts(readingOf(shape), { ...NO_PREFERENCES, hair })) expect(STYLE_GUIDES[r.slug]!.hair, r.slug).toContain(hair)
+    }
+  })
+
+  it('sem o tipo de cabelo, não indica corte que só serve para crespo ou cacheado', () => {
+    for (const shape of FACE_SHAPES) {
+      for (const r of rankCuts(readingOf(shape), NO_PREFERENCES)) {
+        expect(STYLE_GUIDES[r.slug]!.hair.some((h) => h === 'liso' || h === 'ondulado'), r.slug).toBe(true)
+      }
+    }
+  })
+
+  it('cabelo crespo recebe cortes feitos para crespo', () => {
+    const slugs = FACE_SHAPES.flatMap((shape) => rankCuts(readingOf(shape), { ...NO_PREFERENCES, hair: 'crespo' }).map((r) => r.slug))
+    expect(slugs.some((s) => ['waves', 'twist', 'flat-top', 'black-power'].includes(s))).toBe(true)
   })
 
   it('muda com as preferências', () => {
@@ -210,5 +229,13 @@ describe('recomendação', () => {
     const long = notes.filter((r) => findCut(r.slug)!.top === 'longo')
     expect(long.length).toBeGreaterThan(0)
     for (const r of long) expect(r.barberNote).toMatch(/parece curto/)
+  })
+})
+
+describe('vários quadros', () => {
+  it('a mediana ignora um quadro fora da curva', () => {
+    const base: FaceMetrics = { length: 1.07, forehead: 0.83, jaw: 0.84, chin: 0.43, jawAngle: 150 }
+    const frames = [base, { ...base, length: 1.08 }, { ...base, length: 1.06 }, { ...base, length: 1.5, jawAngle: 170 }, base]
+    expect(medianMetrics(frames)).toEqual(base)
   })
 })

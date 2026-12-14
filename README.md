@@ -1,6 +1,6 @@
 # Pente Zero: site e agenda de barbearia
 
-Catálogo de 16 cortes, consultor que lê o formato do rosto numa selfie (Barber AI), simulador para comparar estilos, agendamento sem conflito de horário e painel da barbearia.
+Catálogo de 23 cortes, área de tranças, consultor que lê o formato do rosto numa selfie (Barber AI), simulador para comparar estilos, agendamento sem conflito de horário e painel da barbearia.
 Feito com React, TypeScript, Vite, Tailwind CSS, React Router e Lucide.
 
 **A Pente Zero é fictícia.** Nome, endereço, equipe, preços e depoimentos são exemplos, e o site avisa isso no rodapé.
@@ -11,7 +11,8 @@ Site completo para barbearia, feito como projeto de portfólio e como base para 
 O visitante escolhe o corte pela foto e reserva a cadeira; a barbearia gerencia tudo por um painel próprio.
 
 **O que tem**
-- Catálogo de 16 cortes com fotos, como pedir ao barbeiro e simulador que compara dois estilos.
+- Catálogo de 23 cortes com fotos de modelos brancos e negros, como pedir ao barbeiro e simulador que compara dois estilos.
+- Página de tranças (nagô, box braids, twist, fulani, miçangas, knotless, boho e nagô com degradê), com fotos, duração e cuidados.
 - **Barber AI:** mede o rosto em uma selfie, no próprio aparelho, e indica cinco cortes com motivo e orientação para o barbeiro.
   Com chaves de API, ganha análise pelo Claude e simulação do corte na foto ([detalhes](#barber-ai)).
 - Agendamento em 4 passos. O banco de dados recusa dois atendimentos no mesmo horário, mesmo com pedidos simultâneos.
@@ -50,10 +51,69 @@ npm run preview   # serve o build em http://localhost:5181
 | `/` | Apresentação, cortes populares, depoimentos e próximo horário livre |
 | `/cortes` e `/cortes/:corte` | Catálogo com filtro e detalhes de cada corte |
 | `/barber-ai` | Selfie ou foto da galeria, análise do rosto, cinco cortes e simulação |
+| `/trancas` | Tipos de trança com fotos, quanto duram e como cuidar |
 | `/simulador` | Compara dois cortes e sugere outros a partir de três perguntas |
 | `/servicos` | Serviços e preços |
 | `/agendar` | Serviço, barbeiro, dia e hora, dados e confirmação |
 | `/admin` | Agenda, serviços, barbeiros e clientes |
+
+## App para celular
+
+O mesmo site vira app de duas formas. Nenhuma custa nada nem passa por loja.
+
+| | Site instalado (PWA) | APK |
+| --- | --- | --- |
+| Aparelho | iPhone e Android | Só Android |
+| Como instala | Pelo navegador, no endereço publicado (HTTPS) | Abrindo o arquivo `.apk` |
+| Atualização | Sozinha: aparece "Há uma versão nova do app" | Instalar um APK novo por cima |
+| IA paga do Barber AI | Se as chaves estiverem na hospedagem | Sempre desligada: o APK não tem servidor |
+
+**Instalar no iPhone:** abra o site no Safari, toque em Compartilhar e em *Adicionar à Tela de Início*. Se o ícone de
+compartilhar não aparecer, toque antes nos três pontos.
+**Instalar no Android:** abra o site no Chrome e toque em *Instalar* no convite, ou no menu de três pontos, *Instalar app*.
+
+### O que muda no app instalado
+
+- Barra de abas embaixo, botão de voltar no topo e respeito ao recorte da câmera e à barra do sistema.
+- Abre sem internet: cortes, simulador e fotos já vistas funcionam. Preços, horários e agendamento pedem conexão e avisam.
+- O convite para instalar aparece depois de 8 segundos, some no app instalado, no agendamento e no painel e, se fechado,
+  só volta em 30 dias.
+
+### Service worker
+
+`scripts/sw.js` é o modelo; `scripts/service-worker.ts` grava `dist/sw.js` no build, com a lista de arquivos e a versão.
+
+- Na instalação guarda código, estilos, fonte e ícones. Fotos do catálogo entram ao serem vistas, e os modelos do Barber AI,
+  só depois do primeiro uso.
+- **Nunca guarda** nada de outro endereço (Supabase), de `/api` ou que não seja leitura. Fotos de clientes não passam por ele.
+- A versão nova só entra quando a pessoa toca em *Atualizar* ou fecha o app, para não interromper um agendamento.
+- Não existe em `npm run dev`. Para testar, use `npm run build` e `npm run preview`.
+
+### Gerar o APK
+
+Requer Java 21 e o Android SDK. No PowerShell:
+
+```powershell
+.\scripts\construir-apk.ps1
+```
+
+O arquivo sai em `android/app/build/outputs/apk/debug/app-debug.apk`. É um APK **de teste**: serve para instalar direto no
+aparelho, não para a Play Store. APK e chaves de assinatura ficam fora do git. O Capacitor está na versão 8 porque a 9 exige
+Node 24.
+
+Se mudar `public/icone.svg`, rode `node scripts/gerar-icones.mjs`, `node scripts/gerar-recursos-app.mjs` e
+`npx @capacitor/assets generate --android`.
+
+Se o emulador não ligar e o nome do usuário do Windows tiver acento, abra-o pelo caminho curto da pasta
+(no Prompt de Comando, `dir /x C:\Users` mostra qual é).
+
+### O que foi testado no app
+
+- No Chromium, em tamanho de iPhone e de Android, com a versão de produção: instalação do service worker, páginas sem internet,
+  atualização, convites (simulados) e Barber AI com câmera simulada, com e sem internet.
+- No emulador (Android 17): abas, botão voltar, links externos, permissão e captura da câmera, análise do rosto, modo avião e
+  agendamento até a tela de confirmação, sem confirmar.
+- **Falta testar:** um iPhone de verdade (Safari), um Android de verdade e a instalação a partir do site publicado.
 
 ## Modo demonstração e modo real
 
@@ -175,7 +235,12 @@ Com o Supabase ligado, o horário de funcionamento usado na agenda vem da tabela
 
 `dist/` é um site estático. O servidor precisa devolver `index.html` para endereços que não são arquivos;
 `public/_redirects` já faz isso na Netlify e na Cloudflare Pages. A IA do Barber AI precisa também de uma função de servidor,
-já pronta para a Netlify; sem ela, o site funciona com a medição no aparelho. A câmera só abre em endereço HTTPS.
+já pronta para a Netlify; sem ela, o site funciona com a medição no aparelho. A câmera e a instalação como app só funcionam em
+endereço HTTPS.
+
+Na Netlify, o plano gratuito basta. Cadastre `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` em *Environment variables*
+**antes** do build: sem elas, o site publicado fica em modo demonstração. `netlify.toml` já define o comando, a pasta, a versão
+do Node e o cache.
 
 Antes de publicar uma barbearia real:
 
@@ -224,6 +289,8 @@ src/pages       uma página por rota, carregada sob demanda
 server          API do Barber AI: Claude, Gemini e proteções
 netlify         função que publica essa API na Netlify
 supabase        esquema, permissões e valores iniciais do banco
+android         projeto do APK (Capacitor)
+assets          imagens que geram o ícone e a abertura do APK
 public/modelos  modelos de visão do MediaPipe, do Google (licença Apache 2.0)
 ```
 

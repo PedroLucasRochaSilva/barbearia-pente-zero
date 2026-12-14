@@ -15,7 +15,8 @@ insert into public.services (id, name, description, price_cents, duration_min, c
   ('corte-barba', 'Corte + barba', 'Os dois serviços na mesma cadeira, sem esperar.', 7500, 75, now() + interval '3 seconds'),
   ('pigmentacao', 'Pigmentação', 'Preenche falhas da barba ou do contorno. Dura em média uma semana.', 3000, 30, now() + interval '4 seconds'),
   ('sobrancelha', 'Sobrancelha', 'Limpeza e alinhamento na navalha ou na pinça.', 1500, 15, now() + interval '5 seconds'),
-  ('platinado', 'Platinado', 'Descoloração, matização e hidratação. Inclui teste de mecha.', 15000, 150, now() + interval '6 seconds');
+  ('platinado', 'Platinado', 'Descoloração, matização e hidratação. Inclui teste de mecha.', 15000, 150, now() + interval '6 seconds'),
+  ('trancas', 'Tranças', 'Nagô, box braids, twist e outras. Preço a partir de: o valor final depende do tamanho e da espessura.', 12000, 120, now() + interval '7 seconds');
 
 insert into public.barbers (id, name, specialty, bio, work_days, created_at) values
   ('davi', 'Davi', 'Degradês e freestyle', 'Degradê milimétrico e desenhos na navalha. Pede a referência em foto e explica cada passo da máquina.', '{2,3,4,5,6}', now()),

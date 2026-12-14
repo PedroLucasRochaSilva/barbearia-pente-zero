@@ -1,4 +1,136 @@
 {
+  "french-crop-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Thomas Marquize",
+    "fonte": "https://unsplash.com/photos/cdQXTju-23Q"
+  },
+  "french-crop-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Thomas Marquize",
+    "fonte": "https://unsplash.com/photos/3pbvLEi653I"
+  },
+  "textured-crop-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Derick McKinney",
+    "fonte": "https://unsplash.com/photos/lMMdMdsFP-c"
+  },
+  "textured-crop-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Megan Bagshaw",
+    "fonte": "https://unsplash.com/photos/YmaaUNbHHtw"
+  },
+  "side-part-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Moein Glmzdh",
+    "fonte": "https://unsplash.com/photos/t7KH7EN4BAs"
+  },
+  "side-part-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "John. T",
+    "fonte": "https://unsplash.com/photos/CEdNPh0Fxg8"
+  },
+  "undercut-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "HLS 44",
+    "fonte": "https://unsplash.com/photos/6J2yldIs2kw"
+  },
+  "undercut-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Joackim Weiler",
+    "fonte": "https://unsplash.com/photos/lxX0dJQHV3w"
+  },
+  "crew-cut-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Logan Weaver",
+    "fonte": "https://unsplash.com/photos/l5Eo70XizUA"
+  },
+  "crew-cut-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "behrouz sasani",
+    "fonte": "https://unsplash.com/photos/bTfK2irWmr8"
+  },
+  "caesar-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Megan Bagshaw",
+    "fonte": "https://unsplash.com/photos/lY2JMypTsbw"
+  },
+  "caesar-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Leonid Shaydulin",
+    "fonte": "https://unsplash.com/photos/0y3XQOqPX1I"
+  },
   "low-fade-1": {
     "larguras": [
       480,
@@ -295,7 +427,7 @@
     "autor": "Muhammad Numan",
     "fonte": "https://unsplash.com/photos/JJdctDbweSQ"
   },
-  "french-crop-1": {
+  "waves-1": {
     "larguras": [
       480,
       800,
@@ -303,10 +435,10 @@
     ],
     "w": 1200,
     "h": 1500,
-    "autor": "Thomas Marquize",
-    "fonte": "https://unsplash.com/photos/cdQXTju-23Q"
+    "autor": "Clinton Dube",
+    "fonte": "https://unsplash.com/photos/84lpzy66IZk"
   },
-  "french-crop-2": {
+  "waves-2": {
     "larguras": [
       480,
       800,
@@ -314,10 +446,10 @@
     ],
     "w": 1200,
     "h": 1500,
-    "autor": "Thomas Marquize",
-    "fonte": "https://unsplash.com/photos/3pbvLEi653I"
+    "autor": "Kingsley Osei-Abrah",
+    "fonte": "https://unsplash.com/photos/SnizbS0ClAs"
   },
-  "textured-crop-1": {
+  "black-power-1": {
     "larguras": [
       480,
       800,
@@ -325,10 +457,10 @@
     ],
     "w": 1200,
     "h": 1500,
-    "autor": "Derick McKinney",
-    "fonte": "https://unsplash.com/photos/lMMdMdsFP-c"
+    "autor": "Tobe Mokolo",
+    "fonte": "https://unsplash.com/photos/qEba1_gPXQE"
   },
-  "textured-crop-2": {
+  "black-power-2": {
     "larguras": [
       480,
       800,
@@ -336,10 +468,10 @@
     ],
     "w": 1200,
     "h": 1500,
-    "autor": "Megan Bagshaw",
-    "fonte": "https://unsplash.com/photos/YmaaUNbHHtw"
+    "autor": "Gift Habeshaw",
+    "fonte": "https://unsplash.com/photos/0nNOc6OAwLI"
   },
-  "side-part-1": {
+  "twist-1": {
     "larguras": [
       480,
       800,
@@ -347,10 +479,10 @@
     ],
     "w": 1200,
     "h": 1500,
-    "autor": "Moein Glmzdh",
-    "fonte": "https://unsplash.com/photos/t7KH7EN4BAs"
+    "autor": "Yonas Bekele",
+    "fonte": "https://unsplash.com/photos/UgVbUMQrmjY"
   },
-  "side-part-2": {
+  "twist-2": {
     "larguras": [
       480,
       800,
@@ -358,10 +490,10 @@
     ],
     "w": 1200,
     "h": 1500,
-    "autor": "John. T",
-    "fonte": "https://unsplash.com/photos/CEdNPh0Fxg8"
+    "autor": "Jeremiah Julius",
+    "fonte": "https://unsplash.com/photos/4nHxh4yX7Dg"
   },
-  "undercut-1": {
+  "flat-top-1": {
     "larguras": [
       480,
       800,
@@ -369,54 +501,10 @@
     ],
     "w": 1200,
     "h": 1500,
-    "autor": "HLS 44",
-    "fonte": "https://unsplash.com/photos/6J2yldIs2kw"
+    "autor": "Joshua hansome Adroit",
+    "fonte": "https://unsplash.com/photos/5RgtC-H85xY"
   },
-  "undercut-2": {
-    "larguras": [
-      480,
-      800,
-      1200
-    ],
-    "w": 1200,
-    "h": 1500,
-    "autor": "Joackim Weiler",
-    "fonte": "https://unsplash.com/photos/lxX0dJQHV3w"
-  },
-  "crew-cut-1": {
-    "larguras": [
-      480,
-      800,
-      1200
-    ],
-    "w": 1200,
-    "h": 1500,
-    "autor": "Logan Weaver",
-    "fonte": "https://unsplash.com/photos/l5Eo70XizUA"
-  },
-  "crew-cut-2": {
-    "larguras": [
-      480,
-      800,
-      1200
-    ],
-    "w": 1200,
-    "h": 1500,
-    "autor": "behrouz sasani",
-    "fonte": "https://unsplash.com/photos/bTfK2irWmr8"
-  },
-  "caesar-1": {
-    "larguras": [
-      480,
-      800,
-      1200
-    ],
-    "w": 1200,
-    "h": 1500,
-    "autor": "Megan Bagshaw",
-    "fonte": "https://unsplash.com/photos/lY2JMypTsbw"
-  },
-  "caesar-2": {
+  "flat-top-2": {
     "larguras": [
       480,
       800,
@@ -425,6 +513,324 @@
     "w": 1200,
     "h": 1500,
     "autor": "Leonid Shaydulin",
-    "fonte": "https://unsplash.com/photos/0y3XQOqPX1I"
+    "fonte": "https://unsplash.com/photos/4lq97v1ZMG4"
+  },
+  "mid-fade-4": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Obi",
+    "fonte": "https://unsplash.com/photos/-sRVfY0f2d8"
+  },
+  "cacheado-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "BĀBI",
+    "fonte": "https://unsplash.com/photos/QYZgAkbO0cU"
+  },
+  "topete-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Hannah Skelly",
+    "fonte": "https://unsplash.com/photos/g5A9gO59ERU"
+  },
+  "topete-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Behrooz",
+    "fonte": "https://unsplash.com/photos/miiXwyflS9I"
+  },
+  "slick-back-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Negar Nikkhah",
+    "fonte": "https://unsplash.com/photos/8qNrWl8kIok"
+  },
+  "slick-back-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Bojan Mano",
+    "fonte": "https://unsplash.com/photos/rzQcwm_ZfBI"
+  },
+  "cacheado-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Teodora Popa Photographer",
+    "fonte": "https://unsplash.com/photos/znf0BA8SDU4"
+  },
+  "cacheado-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Bryan reyes",
+    "fonte": "https://unsplash.com/photos/6YdMWS0D_5E"
+  },
+  "topete-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Alex Sheldon",
+    "fonte": "https://unsplash.com/photos/jFStZgoyYGU"
+  },
+  "low-fade-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Angelo Moleele",
+    "fonte": "https://unsplash.com/photos/pp5sfeTAUxI"
+  },
+  "mid-fade-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Kareem Hayes",
+    "fonte": "https://unsplash.com/photos/_D2l11eS1Qk"
+  },
+  "high-fade-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Osheen Turnbull",
+    "fonte": "https://unsplash.com/photos/85rUAzBoRSo"
+  },
+  "taper-fade-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Josue Ladoo Pelegrin",
+    "fonte": "https://unsplash.com/photos/6IYEqVlY9E8"
+  },
+  "buzz-cut-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Adewale Shobaloju",
+    "fonte": "https://unsplash.com/photos/idOdwLSLeLY"
+  },
+  "freestyle-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Joshua hansome Adroit",
+    "fonte": "https://unsplash.com/photos/0AZUltrPJlo"
+  },
+  "corte-americano-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Prince-Daniel",
+    "fonte": "https://unsplash.com/photos/J3mFMkED-vU"
+  },
+  "nago-1": {
+    "larguras": [
+      480,
+      800
+    ],
+    "w": 800,
+    "h": 999,
+    "autor": "Eric Ezenduka",
+    "fonte": "https://unsplash.com/photos/_rfsgnSt4NQ"
+  },
+  "nago-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Christian Buehner",
+    "fonte": "https://unsplash.com/photos/uLkPwosGwV8"
+  },
+  "nago-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Ben Iwara",
+    "fonte": "https://unsplash.com/photos/w_zA_e8TRfM"
+  },
+  "micangas-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Dwayne joe",
+    "fonte": "https://unsplash.com/photos/3_gYOxFzOVc"
+  },
+  "nago-colorida-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Jadon Johnson",
+    "fonte": "https://unsplash.com/photos/6V_91Lb9mdk"
+  },
+  "box-braids-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Tahiti Spears",
+    "fonte": "https://unsplash.com/photos/Me-MSv_dUNU"
+  },
+  "box-braids-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Gift Habeshaw",
+    "fonte": "https://unsplash.com/photos/ptyj_QoPRsQ"
+  },
+  "box-braids-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Luigi Ritchie",
+    "fonte": "https://unsplash.com/photos/RvZzgDOf4K0"
+  },
+  "twist-trancas-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Dejiour Etienne",
+    "fonte": "https://unsplash.com/photos/dGURxRQE-_o"
+  },
+  "micangas-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Godfred Kwakye",
+    "fonte": "https://unsplash.com/photos/Xp61nI5-oWA"
+  },
+  "fulani-1": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "proudlyswazi",
+    "fonte": "https://unsplash.com/photos/XmHhvT9OpOM"
+  },
+  "twist-trancas-3": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Naz Minoo",
+    "fonte": "https://unsplash.com/photos/GJlPS2LTpHg"
+  },
+  "twist-trancas-2": {
+    "larguras": [
+      480,
+      800,
+      1200
+    ],
+    "w": 1200,
+    "h": 1500,
+    "autor": "Larry George II",
+    "fonte": "https://unsplash.com/photos/rZUUJ-WyAM0"
   }
 }

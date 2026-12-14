@@ -96,6 +96,26 @@ export function measureFace(points: readonly Point[], distanceCm: number): FaceM
   }
 }
 
+/**
+ * Mediana de cada medida entre vários quadros do mesmo rosto. A malha treme alguns pixels de um quadro
+ * para o outro; a mediana tira esse ruído e ignora um quadro ruim sem precisar descobrir qual foi.
+ */
+export function medianMetrics(list: readonly FaceMetrics[]): FaceMetrics {
+  if (list.length === 0) throw new Error('Nenhuma medida para combinar')
+  const median = (feature: Feature) => {
+    const sorted = list.map((m) => m[feature]).sort((a, b) => a - b)
+    const middle = sorted.length / 2
+    return Number.isInteger(middle) ? (sorted[middle - 1]! + sorted[middle]!) / 2 : sorted[Math.floor(middle)]!
+  }
+  return {
+    length: median('length'),
+    forehead: median('forehead'),
+    jaw: median('jaw'),
+    chin: median('chin'),
+    jawAngle: median('jawAngle'),
+  }
+}
+
 export interface Pose {
   yaw: number
   pitch: number

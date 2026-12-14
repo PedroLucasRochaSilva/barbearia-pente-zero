@@ -23,7 +23,10 @@ export interface StyleGuide {
 
 const ANY: readonly HairType[] = ['liso', 'ondulado', 'cacheado', 'crespo']
 
-/** Os 14 cortes que o Barber AI recomenda. As chaves são os endereços do catálogo em src/data/cuts.ts. */
+/**
+ * Os cortes que o Barber AI recomenda. As chaves são os endereços do catálogo em src/data/cuts.ts.
+ * `hair` é obrigatório de verdade: um corte só entra no resultado para os tipos de cabelo da lista.
+ */
 export const STYLE_GUIDES: Readonly<Record<string, StyleGuide>> = {
   'low-fade': {
     volume: { top: 0.5, sides: 0.45, fringe: 0.2 },
@@ -137,6 +140,62 @@ export const STYLE_GUIDES: Readonly<Record<string, StyleGuide>> = {
     length: 'Topo com 2 a 3 cm, franja no alto da testa',
     fade: 'Baixo ou taper',
     edit: 'caesar cut: short even 2.5 cm hair combed forward with a short straight horizontal fringe high on the forehead, low tapered sides',
+  },
+  waves: {
+    volume: { top: 0.15, sides: 0.15, fringe: 0.05 },
+    says: { top: 'o topo rente com ondas', sides: 'a lateral baixa', fringe: 'o contorno marcado na testa' },
+    hair: ['crespo'],
+    length: 'Topo com 0,5 a 1 cm, uniforme',
+    fade: 'Baixo, ou só contorno na navalha',
+    edit: '360 waves: very short even top about 8 mm with defined concentric waves brushed around the crown, sharp lined-up hairline, low fade',
+  },
+  twist: {
+    volume: { top: 0.66, sides: 0.12, fringe: 0.15 },
+    says: { top: 'o topo enrolado em twist', sides: 'a lateral em degradê', fringe: 'a testa livre' },
+    hair: ['crespo'],
+    length: 'Topo com 3 a 8 cm',
+    fade: 'Baixo a médio',
+    edit: 'sponge twists: 5 cm coily top twisted into small defined coils, mid fade on the sides, crisp hairline',
+  },
+  'black-power': {
+    volume: { top: 0.95, sides: 0.85, fringe: 0.35 },
+    says: { top: 'o volume arredondado', sides: 'a lateral cheia', fringe: 'a frente com volume' },
+    hair: ['cacheado', 'crespo'],
+    length: 'Comprimento livre, só arredondado na tesoura',
+    fade: 'Sem degradê: só nuca e costeleta limpas',
+    edit: 'rounded afro: full natural coily hair about 8 cm all around, shaped into an even round silhouette, clean neckline',
+  },
+  'flat-top': {
+    volume: { top: 0.75, sides: 0.1, fringe: 0.1 },
+    says: { top: 'o topo alto e reto', sides: 'a lateral baixa', fringe: 'a testa livre' },
+    hair: ['crespo'],
+    length: 'Topo com 4 a 7 cm, cortado plano',
+    fade: 'Médio a alto',
+    edit: 'flat top: coily hair standing up about 6 cm and cut perfectly flat on top, high fade on the sides, sharp hairline',
+  },
+  topete: {
+    volume: { top: 0.95, sides: 0.15, fringe: 0.1 },
+    says: { top: 'o topete alto', sides: 'a lateral curta', fringe: 'a testa livre' },
+    hair: ['liso', 'ondulado'],
+    length: 'Frente com 7 a 12 cm, decrescendo até a coroa',
+    fade: 'Baixo a médio',
+    edit: 'pompadour: 10 cm front swept up and back with height and volume, shorter toward the crown, faded sides',
+  },
+  'slick-back': {
+    volume: { top: 0.55, sides: 0.25, fringe: 0.05 },
+    says: { top: 'o topo penteado para trás', sides: 'a lateral curta', fringe: 'a testa livre' },
+    hair: ['liso', 'ondulado'],
+    length: 'Topo com 8 a 12 cm',
+    fade: 'Baixo ou taper',
+    edit: 'slick back: 10 cm top combed straight back flat with a glossy finish, low tapered sides',
+  },
+  'cacheado-com-degrade': {
+    volume: { top: 0.7, sides: 0.15, fringe: 0.4 },
+    says: { top: 'os cachos soltos no topo', sides: 'a lateral em degradê', fringe: 'os cachos caindo na testa' },
+    hair: ['ondulado', 'cacheado'],
+    length: 'Topo com 5 a 10 cm, cortado a seco',
+    fade: 'Médio: fecha na altura da têmpora',
+    edit: 'curly top with fade: 7 cm loose defined curls on top falling slightly onto the forehead, mid fade on the sides',
   },
 }
 

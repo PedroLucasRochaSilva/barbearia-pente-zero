@@ -34,7 +34,7 @@ export function MobileMenu({ onClose }: { onClose: () => void }) {
       }}
       className="m-0 h-dvh max-h-none w-screen max-w-none overscroll-contain bg-preto opacity-100 transition-opacity duration-200 starting:opacity-0"
     >
-      <div className="flex min-h-full flex-col">
+      <div className="flex min-h-full flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
         <div className="faixa flex h-18 shrink-0 items-center justify-between">
           <Logo />
           <button

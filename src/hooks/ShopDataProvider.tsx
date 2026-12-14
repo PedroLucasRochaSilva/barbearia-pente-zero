@@ -14,6 +14,13 @@ export function ShopDataProvider({ children }: { children: ReactNode }) {
     reload()
   }, [reload])
 
+  // Voltou a conexão depois de uma falha: tenta de novo sem a pessoa precisar pedir.
+  useEffect(() => {
+    if (!failed) return
+    window.addEventListener('online', reload)
+    return () => window.removeEventListener('online', reload)
+  }, [failed, reload])
+
   // No modo demonstração, o painel em outra aba grava no mesmo armazenamento.
   useEffect(() => {
     window.addEventListener('storage', refresh)

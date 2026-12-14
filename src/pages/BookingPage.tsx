@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { OfflineScreen } from '@/components/app/OfflineScreen'
 import { BarberStep } from '@/components/booking/BarberStep'
 import { DemoNotice } from '@/components/booking/DemoNotice'
 import { DetailsStep } from '@/components/booking/DetailsStep'
@@ -13,6 +14,8 @@ import { pageSeo } from '@/config/seo'
 import { useShopData } from '@/hooks/shopData'
 import { useBusy } from '@/hooks/useBusy'
 import { useSeo } from '@/hooks/useSeo'
+import { useOnline } from '@/lib/appMode'
+import { isDemoData } from '@/services'
 
 const titles: Record<Step, string> = {
   servico: 'Qual serviço você quer?',
@@ -25,6 +28,7 @@ export function Component() {
   useSeo(pageSeo['/agendar']!)
   const { catalog, failed, reload } = useShopData()
   const busy = useBusy()
+  const online = useOnline()
   const booking = useBooking(catalog, busy.data)
   const [client, setClient] = useState({ name: '', phone: '' })
   const heading = useRef<HTMLHeadingElement>(null)
@@ -43,7 +47,9 @@ export function Component() {
   return (
     <div className="faixa pt-8 pb-24 md:pt-14">
       <h1 className="mb-6 text-cinza">Agendar horário</h1>
-      {failed || busy.failed ? (
+      {!online && !isDemoData ? (
+        <OfflineScreen what="ver os horários e agendar" />
+      ) : failed || busy.failed ? (
         <LoadError
           what="a agenda"
           onRetry={() => {

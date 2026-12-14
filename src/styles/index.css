@@ -105,6 +105,18 @@
   dialog {
     color: inherit;
   }
+  /* iOS aproxima a tela ao tocar num campo com letra menor que 16px. */
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+  /* App instalado: segurar o dedo num link não abre a prévia do navegador. */
+  html.modo-app {
+    -webkit-touch-callout: none;
+    /* Barra de abas e áreas seguras: o que o app tira da altura da primeira tela. */
+    --moldura-app: calc(3.5rem + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+  }
 }
 
 /* A largura da Archivo é a voz da marca: títulos expandidos, texto corrido normal. */
@@ -133,9 +145,11 @@
   width: 100%;
   max-width: 84rem;
   margin-inline: auto;
-  padding-inline: max(1.25rem, env(safe-area-inset-left));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
   @media (width >= 48rem) {
-    padding-inline: 2.5rem;
+    padding-left: max(2.5rem, env(safe-area-inset-left));
+    padding-right: max(2.5rem, env(safe-area-inset-right));
   }
 }
 @utility secao {

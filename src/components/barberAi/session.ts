@@ -6,6 +6,8 @@ import type { Portrait } from '@/lib/faceVision'
 export interface Shot {
   file: Blob
   source: PhotoSource
+  /** Mais quadros tirados logo depois pela câmera do site, na mesma pose. Só servem para medir de novo. */
+  extras?: readonly Blob[]
 }
 
 export type Problem = { issues: QualityIssue[] } | { text: string }

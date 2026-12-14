@@ -33,7 +33,7 @@ export function Component() {
     <div ref={region} key={stage.name} tabIndex={-1} className="animate-surgir outline-none">
       {stage.name === 'inicio' && <Intro onCamera={openCamera} onPick={pick} />}
       {stage.name === 'camera' && (
-        <CameraCapture onCapture={(file) => ai.choose({ file, source: 'camera' })} onPick={pick} onCancel={review} />
+        <CameraCapture onCapture={(file, extras) => ai.choose({ file, source: 'camera', extras })} onPick={pick} onCancel={review} />
       )}
       {stage.name === 'foto' && shot && (
         <PhotoReview

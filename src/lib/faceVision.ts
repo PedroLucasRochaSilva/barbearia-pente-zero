@@ -8,6 +8,7 @@ import {
   FACE_OVAL,
   levelFace,
   measureFace,
+  medianMetrics,
   MESH,
   poseFrom,
   type PhotoSource,
@@ -15,7 +16,7 @@ import {
   type Point3,
 } from '@/domain/barberAi/geometry'
 import { readHair, type Mask } from '@/domain/barberAi/hair'
-import { findIssues, lightOf, sharpnessOf, toGray, type QualityIssue } from '@/domain/barberAi/quality'
+import { findIssues, LIMITS, lightOf, sharpnessOf, toGray, type QualityIssue } from '@/domain/barberAi/quality'
 import { PORTRAIT, type FaceReading } from '@/domain/barberAi/types'
 
 /** Lado maior da foto antes da detecção. Fotos de celular têm 4000 px e só gastariam memória. */
@@ -66,6 +67,8 @@ export interface Portrait {
   /** Os 478 pontos, em pixels do retrato. */
   points: Point[]
   hairMask: Mask
+  /** Quantos quadros entraram na medida. */
+  frames: number
   reading: FaceReading
 }
 
@@ -129,8 +132,30 @@ function segmentHair(segmenter: ImageSegmenter, canvas: HTMLCanvasElement): Mask
   return copy
 }
 
-/** Encontra o rosto, confere se a foto serve e mede. Tudo no navegador. */
-export async function checkPhoto(file: Blob, source: PhotoSource): Promise<PhotoCheck> {
+/**
+ * Mede um quadro extra da câmera. Fica de fora (`null`) se o rosto sumiu, girou ou mudou muito de tamanho:
+ * aí já não é a mesma pose do quadro principal.
+ */
+async function measureExtra(file: Blob, source: PhotoSource, mainSize: number, face: FaceLandmarker) {
+  const photo = await openPhoto(file)
+  if (!photo) return null
+  const found = face.detect(photo)
+  const landmarks = found.faceLandmarks[0]
+  const matrix = found.facialTransformationMatrixes[0]?.data
+  if (found.faceLandmarks.length !== 1 || !landmarks || !matrix) return null
+  const points = toPixels(landmarks, photo.width, photo.height)
+  const size = faceHeight(points)
+  const pose = poseFrom(matrix)
+  if (Math.abs(size / mainSize - 1) > 0.15) return null
+  if (Math.abs(pose.yaw) > LIMITS.yaw || Math.abs(pose.pitch) > LIMITS.pitch || Math.abs(pose.roll) > LIMITS.roll) return null
+  return measureFace(levelFace(points, matrix), cameraDistance(source, size, Math.max(photo.width, photo.height)))
+}
+
+/**
+ * Encontra o rosto, confere se a foto serve e mede. Tudo no navegador.
+ * `extras`: quadros seguintes da câmera; as medidas viram a mediana de todos os que servirem.
+ */
+export async function checkPhoto(file: Blob, source: PhotoSource, extras: readonly Blob[] = []): Promise<PhotoCheck> {
   const photo = await openPhoto(file)
   if (!photo) return { ok: false, issues: ['ilegivel'] }
   const { face, hair } = await loadModels()
@@ -173,9 +198,20 @@ export async function checkPhoto(file: Blob, source: PhotoSource): Promise<Photo
   const zoom = canvas.width / frame.width
   const points = main.points.map((p) => ({ x: (p.x - frame.x) * zoom, y: (p.y - frame.y) * zoom }))
   const hairMask = segmentHair(hair, canvas)
-  const metrics = measureFace(levelFace(main.points, main.matrix), cameraDistance(source, size, Math.max(photo.width, photo.height)))
+  const measured = [measureFace(levelFace(main.points, main.matrix), cameraDistance(source, size, Math.max(photo.width, photo.height)))]
+  for (const extra of extras) {
+    const metrics = await measureExtra(extra, source, size, face)
+    if (metrics) measured.push(metrics)
+  }
+  const metrics = medianMetrics(measured)
   return {
     ok: true,
-    portrait: { canvas, points, hairMask, reading: { metrics, shapes: classifyShape(metrics), hair: readHair(points, hairMask) } },
+    portrait: {
+      canvas,
+      points,
+      hairMask,
+      frames: measured.length,
+      reading: { metrics, shapes: classifyShape(metrics), hair: readHair(points, hairMask) },
+    },
   }
 }
